@@ -4,7 +4,6 @@
 
 /**
  * print_list - prints all elements of list_t
- * @list_t: struct list_s 
  * @h: pointer to element of list_t
  *
  * Return: n of nodes
@@ -24,5 +23,5 @@ h = h->next;
 count++;
 }
 
-return(count);
+return (count);
 }
