@@ -19,17 +19,21 @@ int i;
 
 newnode = malloc(sizeof(list_t));
 if (newnode == NULL)
-{	
-free(newnode);
+{
 return (NULL);
 }
 
 newstr = strdup(str);
 if (newstr == NULL)
+{
+free(newnode);
 return (NULL);
+}
 
 for (i = 0; str[i] != '\0'; i++)
-newlen = str[i] + 1;
+;
+
+newlen = i;
 
 newnode->str = newstr;
 newnode->len = newlen;
