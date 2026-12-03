@@ -40,7 +40,7 @@ case 's':
 str = va_arg(args, char *);
 if (str == NULL)
 printf("%s(nil)", sep);
-sep = " ,";
+sep = ", ";
 
 printf("%s%s", sep, str);
 sep = ", ";
