@@ -3,7 +3,6 @@
 /**
  * print_dlistint - prints all elements of dlistint_t
  * @h: dlistint_t
- * @n: integer
  *
  * Return: n of elements
  */
