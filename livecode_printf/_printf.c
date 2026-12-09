@@ -63,14 +63,23 @@ int _printf(const char *format, ...)
 int handle_cases(va_list *list, int *i, const char *format, bool *primed)
 {
 	char c, *str, c_write;
-	int len, temp;
-
+	int len, temp, repetition;
+	int counter = 0;
 	c = *(format + *i);
 	if (*primed)
 	{
 		*primed = false;
 		switch (c)
 		{
+		case 'R':
+			repetition = va_arg(*list, int);
+			*i += 1;
+			while (counter < repetition)
+			{
+			temp += handle_cases(list, i, format, primed);
+			counter += 1;
+			}
+			return (temp);
 		case 'c':
 			c_write = va_arg(*list, int);
 			temp = write(1, &c_write, 1);
@@ -96,6 +105,8 @@ int handle_cases(va_list *list, int *i, const char *format, bool *primed)
 		case '\0':
 			*i += 1;
 			return (write(1, &"%", 1));
+		
+
 		default:
 			len = chars_to_write(*i, format);
 			if (write(1, &"%", 1) == -1)
