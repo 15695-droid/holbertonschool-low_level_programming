@@ -8,11 +8,13 @@
  */
 void free_dlistint(dlistint_t *head)
 {
+dlistint_t *tmp;
+
 if (head == NULL)
 return;
 
-free(head->next);
-free(head->prev);
+tmp = head->next;
 free(head);
+head = tmp;
 
 }
