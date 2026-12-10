@@ -12,6 +12,7 @@ if (head == NULL)
 return;
 
 free(head->next);
+free(head->prev);
 free(head);
 
 }
