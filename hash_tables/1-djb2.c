@@ -15,7 +15,7 @@ c = *str;
 str++;
 while (c != '\0')
 {
-hash = ((hash << 5) + hash) +c;
+hash = hash * 33 + c;
 c = *str;
 str++;
 }
