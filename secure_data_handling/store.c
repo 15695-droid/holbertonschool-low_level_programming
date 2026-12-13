@@ -67,12 +67,11 @@ int store_delete(store_t *st, const char *id, session_t **out)
 {
 	node_t *cur, *prev;
 
-	if (!st)
+	if (out)
+		*out = NULL;
+
+	if (!st || !id)
 		return 0;
-	if (!id)
-	{
-		return 0;
-	}
 
 	prev = NULL;
 	cur = st->head;
