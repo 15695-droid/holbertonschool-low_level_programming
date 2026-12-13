@@ -22,8 +22,13 @@ int store_add(store_t *st, session_t *s)
 {
 	node_t *n, *cur;
 
-	if (!st || !s || !s->id)
+	if (!st || !s) 
 		return 0;
+	
+	if (!s->id){
+		free(s);
+		return 0;
+	}
 
 	cur = st->head;
 	while (cur) {
@@ -34,9 +39,9 @@ int store_add(store_t *st, session_t *s)
 
 	n = node_create(s);
 	if (!n) {
+		free(st);
 		return 0;
 	}
-
 	n->next = st->head;
 	st->head = n;
 	return 1;
@@ -62,8 +67,12 @@ int store_delete(store_t *st, const char *id, session_t **out)
 {
 	node_t *cur, *prev;
 
-	if (!st || !id)
+	if (!st)
 		return 0;
+	if (!id)
+	{
+		return 0;
+	}
 
 	prev = NULL;
 	cur = st->head;
