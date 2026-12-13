@@ -26,7 +26,6 @@ int store_add(store_t *st, session_t *s)
 		return 0;
 	
 	if (!s->id){
-		free(s);
 		return 0;
 	}
 
@@ -39,7 +38,6 @@ int store_add(store_t *st, session_t *s)
 
 	n = node_create(s);
 	if (!n) {
-		free(st);
 		return 0;
 	}
 	n->next = st->head;
