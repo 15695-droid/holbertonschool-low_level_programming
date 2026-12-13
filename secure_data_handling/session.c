@@ -10,9 +10,14 @@ session_t *session_create(const char *id, unsigned int uid, const unsigned char 
 	if (!s)
 		return NULL;
 
-	s->id = (char *)id;
+	s->id = (char *)id; /**this causes issues later on*/
 
 	s->uid = uid;
+	/**initialise everything to nothing
+	 * then malloc then stncpy to s->id so its not string literal.
+	 * malloc for s->data and then memcpy data_len bytes out of data to s->data.
+	 * dont forget freeing
+	 */
 
 	if (data_len > 0) {
 		s->data = (unsigned char *)malloc(data_len);
