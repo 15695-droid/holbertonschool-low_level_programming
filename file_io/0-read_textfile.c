@@ -24,7 +24,7 @@ if (fd == -1)
 return (0);
 
 buf = malloc(sizeof(char) * letters);
-if (buf == -1)
+if (buf == NULL)
 {
 close(fd);
 return (0);
@@ -34,13 +34,17 @@ rd = read(fd, buf, letters);
 if (rd == -1)
 {
 close(fd);
-free(buff);
+free(buf);
 return (0);
 }
 
 wr = write(STDOUT_FILENO, buf, rd);
 if (wr == -1 || wr != rd)
+{
+free(buf);
+close(fd);
 return (0);
+}
 
 free(buf);
 close(fd);
