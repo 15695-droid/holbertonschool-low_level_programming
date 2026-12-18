@@ -25,14 +25,18 @@ return (0);
 
 buf = malloc(sizeof(char) * letters);
 if (buf == NULL)
+{
 close(fd);
 return (0);
+}
 
 rd = read(fd, buf, letters);
 if (rd == NULL)
+{
 close(fd);
 free(buff);
 return (0);
+}
 
 wr = write(STDOUT_FILENO, buf, rd);
 if (wr == -1 || wr != rd)
