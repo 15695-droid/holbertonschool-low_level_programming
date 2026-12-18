@@ -27,5 +27,8 @@ rd = read(fd, buf, letters);
 
 wr = write(STDOUT_FILENO, buf, rd);
 
+free(buf);
+close(fd);
+
 return (wr);
 }
